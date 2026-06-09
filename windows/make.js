@@ -37,17 +37,8 @@ function outLinks(raw) {
   return out;
 }
 
-// ---- ordering: LEAD (overview-like) first, DFS via HUB (most links), then leftovers ----
-const names = Object.keys(notes).sort();
-let HUB = process.env.HUB || null;
-if (!HUB) { let best = -1; for (const n of names) { const c = outLinks(notes[n]).length; if (c > best) { best = c; HUB = n; } } }
-let LEAD = process.env.LEAD || names.find(n => /綜覽|總覽|overview|index|readme/i.test(n)) || null;
-
-const order = []; const seen = new Set();
-function visit(n) { if (!exists(n) || seen.has(n)) return; seen.add(n); order.push(n); for (const x of outLinks(notes[n])) visit(x); }
-if (LEAD && exists(LEAD)) visit(LEAD);
-if (HUB) visit(HUB);
-for (const n of names) visit(n);
+// ---- ordering: alphabetic by note name ----
+const order = Object.keys(notes).sort((a, b) => a.localeCompare(b));
 
 const idOf = {}; order.forEach((n, i) => { idOf[n] = `note-${i}`; });
 
@@ -67,7 +58,7 @@ function transform(raw) {
 }
 
 const sections = order.map(n => `<section class="note" id="${idOf[n]}">
-  <div class="note-name">📄 ${n}</div>
+  <div class="note-name">📄 ${n} <a class="toc-back" href="#toc">↑ 回到目錄</a></div>
   ${md.render(transform(notes[n]))}
 </section>`).join('\n');
 const toc = order.map(n => `<li><a href="#${idOf[n]}">${n}</a></li>`).join('\n');
@@ -93,6 +84,7 @@ hr { border: none; border-top: 1px solid #ddd; margin: 14px 0; }
 .note { page-break-before: always; }
 .note:first-of-type { page-break-before: avoid; }
 .note-name { font-size: 8pt; color: #888; margin-bottom: 6px; }
+.toc-back { font-size: 8pt; color: #1558b0; text-decoration: none; }
 #toc { page-break-after: always; }
 #toc h1 { border:none; }
 #toc ol { line-height: 2; }
