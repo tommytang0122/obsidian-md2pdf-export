@@ -7,19 +7,14 @@
     "md2pdf": "make.js"
   },
   "scripts": {
-    "build:exe": "pkg make.js --targets node22-win-x64 --no-bytecode --public-packages \"*\" --public --output dist/md2pdf.exe"
-  },
-  "pkg": {
-    "assets": [
-      "node_modules/puppeteer-core/**/*.js",
-      "node_modules/puppeteer-core/**/*.json"
-    ]
+    "build:exe": "bash build-exe.sh"
   },
   "dependencies": {
     "markdown-it": "^14.1.0",
     "puppeteer-core": "^23.0.0"
   },
   "devDependencies": {
-    "@yao-pkg/pkg": "^6.20.0"
+    "esbuild": "^0.28.0",
+    "postject": "^1.0.0-alpha.6"
   }
 }

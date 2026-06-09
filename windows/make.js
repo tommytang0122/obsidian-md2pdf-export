@@ -10,8 +10,10 @@ const os = require('os');
 const { pathToFileURL } = require('url');
 const MarkdownIt = require('markdown-it');
 
-// when bundled by pkg, __dirname is a read-only virtual path; use the real exe dir
-const APP_DIR = process.pkg ? path.dirname(process.execPath) : __dirname;
+// when bundled into an exe (SEA or pkg), use the real exe dir instead of __dirname
+let isPackaged = !!process.pkg;
+try { isPackaged = isPackaged || require('node:sea').isSea(); } catch {}
+const APP_DIR = isPackaged ? path.dirname(process.execPath) : __dirname;
 
 const SRC = process.argv[2];
 const OUT_ARG = process.argv.find((a, i) => i >= 3 && !a.startsWith('--'));
