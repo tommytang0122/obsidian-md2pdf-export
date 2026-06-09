@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# md2pdf project artifacts
+node_modules/
+output/
+combined.html
+order.json
