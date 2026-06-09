@@ -1,0 +1,11 @@
+{
+  "name": "obsidian-md2pdf-windows",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Obsidian folder/file -> single PDF with jump links & bookmarks (pure Windows, no WSL)",
+  "bin": { "md2pdf": "make.js" },
+  "dependencies": {
+    "markdown-it": "^14.1.0",
+    "puppeteer-core": "^23.0.0"
+  }
+}
