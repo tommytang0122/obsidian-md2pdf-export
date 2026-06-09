@@ -3,9 +3,23 @@
   "version": "1.0.0",
   "private": true,
   "description": "Obsidian folder/file -> single PDF with jump links & bookmarks (pure Windows, no WSL)",
-  "bin": { "md2pdf": "make.js" },
+  "bin": {
+    "md2pdf": "make.js"
+  },
+  "scripts": {
+    "build:exe": "pkg make.js --targets node22-win-x64 --output dist/md2pdf.exe"
+  },
+  "pkg": {
+    "assets": [
+      "node_modules/puppeteer-core/**/*.js",
+      "node_modules/puppeteer-core/**/*.json"
+    ]
+  },
   "dependencies": {
     "markdown-it": "^14.1.0",
     "puppeteer-core": "^23.0.0"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.20.0"
   }
 }

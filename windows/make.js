@@ -10,6 +10,9 @@ const os = require('os');
 const { pathToFileURL } = require('url');
 const MarkdownIt = require('markdown-it');
 
+// when bundled by pkg, __dirname is a read-only virtual path; use the real exe dir
+const APP_DIR = process.pkg ? path.dirname(process.execPath) : __dirname;
+
 const SRC = process.argv[2];
 const OUT_ARG = process.argv.find((a, i) => i >= 3 && !a.startsWith('--'));
 const HTML_ONLY = process.argv.includes('--html-only');
@@ -99,7 +102,7 @@ hr { border: none; border-top: 1px solid #ddd; margin: 14px 0; }
 ${sections}
 </body></html>`;
 
-const HTML = path.join(__dirname, 'combined.html');
+const HTML = path.join(os.tmpdir(), 'md2pdf_combined.html'); // always writable
 fs.writeFileSync(HTML, doc, 'utf8');
 console.log(`notes: ${order.length}`);
 if (HTML_ONLY) { console.log('html-only:', HTML); process.exit(0); }
@@ -128,7 +131,7 @@ function findChrome() {
   catch { console.error('Missing dep. Run:  npm install'); process.exit(1); }
 
   const base = (st.isDirectory() ? path.basename(SRC_DIR) : path.basename(SRC).replace(/\.md$/, ''));
-  const out = path.resolve(OUT_ARG || path.join(__dirname, 'output', base + '.pdf'));
+  const out = path.resolve(OUT_ARG || path.join(APP_DIR, 'output', base + '.pdf'));
   fs.mkdirSync(path.dirname(out), { recursive: true });
 
   const browser = await puppeteer.launch({ executablePath: exe, headless: true });
