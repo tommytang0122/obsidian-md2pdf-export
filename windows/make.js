@@ -37,8 +37,9 @@ function outLinks(raw) {
   return out;
 }
 
-// ---- ordering: alphabetic by note name ----
-const order = Object.keys(notes).sort((a, b) => a.localeCompare(b));
+// ---- ordering: match Obsidian's "alphabetical" = zh-Hant stroke-order, numeric-aware ----
+const collator = new Intl.Collator('zh-Hant-u-co-stroke', { numeric: true });
+const order = Object.keys(notes).sort(collator.compare);
 
 const idOf = {}; order.forEach((n, i) => { idOf[n] = `note-${i}`; });
 
